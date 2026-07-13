@@ -1,923 +1,717 @@
 <!DOCTYPE html>
-<html lang="id" class="light">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="google-site-verification" content="zLXkD3HCnlS_8Brjc4aApYmXSFZ2Ik1J6k2dO6zax_c" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tracking - CUCI SPATU</title>
     
-    <title>✨ Snap Studio - Y2K Modern Pro ✨</title>
-
-    <meta name="description" content="Gunakan Eid Studio untuk pengalaman photobooth digital yang seru, otomatis, dan gratis langsung dari browser kamu. Abadikan momen lebaranmu sekarang!">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://ahmadrosyidbaru-sys.github.io/photoboth/" />
-
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     
-    <!-- Pustaka untuk Generate GIF -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.3.2/gifshot.min.js"></script>
-    
-    <!-- 20 Font Islami & Elegan + Font Retro Y2K UI -->
-    <link href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@700&family=Changa:wght@700&family=Cinzel:wght@700&family=Cormorant+Garamond:wght@700&family=El+Messiri:wght@700&family=Katibeh&family=Lalezar&family=Lateef:wght@700&family=Mada:wght@700&family=Marcellus&family=Markazi+Text:wght@700&family=Mirza:wght@700&family=Philosopher:wght@700&family=Rakkas&family=Reem+Kufi:wght@700&family=Tajawal:wght@700&family=Tangerine:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Unbounded:wght@900&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        y2k: {
-                            green: '#00FF66',   // Neon Green Modern
-                            darkgreen: '#047857', // Forest/Emerald Green
-                            yellow: '#FFEA00',  // Lemon Yellow Modern
-                            black: '#000000',
-                            white: '#FFFFFF',
-                            lightgray: '#F5F5F7',
-                            darkgray: '#121214'
-                        }
-                    },
-                    boxShadow: {
-                        'brutal': '5px 5px 0px 0px #000000',
-                        'brutal-hover': '2px 2px 0px 0px #000000',
-                        'brutal-green': '5px 5px 0px 0px #00FF66',
-                        'brutal-yellow': '5px 5px 0px 0px #FFEA00',
-                        'window': '8px 8px 0px 0px #000000',
-                        'window-dark': '8px 8px 0px 0px #00FF66'
-                    },
-                    animation: {
-                        'marquee': 'marquee 20s linear infinite',
-                        'blink': 'blink 1.2s step-end infinite'
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(100%)' },
-                            '100%': { transform: 'translateX(-100%)' }
-                        },
-                        blink: {
-                            '0%, 100%': { opacity: '1' },
-                            '50%': { opacity: '0' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100dvh; overflow-x: hidden; scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .logo-text { font-family: 'Poppins', sans-serif; font-weight: 700; font-style: italic; }
         
-        /* Modernized Retro Grid Y2K */
-        .bg-retro-grid { 
-            background-color: #F8F9FA;
-            background-image: 
-                linear-gradient(rgba(0, 255, 102, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 102, 0.08) 1px, transparent 1px);
-            background-size: 32px 32px;
-            background-position: center center;
+        .gofood-bg {
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 1px, transparent 1px);
+            background-size: 20px 20px;
         }
-        .dark .bg-retro-grid { 
-            background-color: #0A0A0C;
-            background-image: 
-                linear-gradient(rgba(0, 255, 102, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 102, 0.05) 1px, transparent 1px);
-            background-size: 32px 32px;
+        @keyframes float-smooth {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
-
-        /* Modern brutalist Tech Window */
-        .brutalist-window {
-            border: 4px solid #000000;
-            border-radius: 12px;
-            box-shadow: 8px 8px 0px 0px #000000;
-            background: #FFFFFF;
-            overflow: hidden;
-        }
-        .dark .brutalist-window {
-            border-color: #FFFFFF;
-            box-shadow: 8px 8px 0px 0px #00FF66;
-            background: #121214;
-        }
-
-        .window-header {
-            border-bottom: 4px solid #000000;
-            background-color: #000000;
-            color: #00FF66;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 9px;
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .dark .window-header {
-            background-color: #1A1A1E;
-            color: #00FF66;
-            border-bottom-color: #FFFFFF;
-        }
-
-        .mirror { transform: scaleX(-1); }
-        #countdown-box { opacity: 0.95; font-weight: 900; pointer-events: none; text-shadow: 6px 6px 0px #000000, -6px -6px 0px #00FF66; z-index: 50; color: #FFEA00; font-family: 'Unbounded', sans-serif; }
-        .flash-active { animation: flash 0.3s ease-out; }
-        @keyframes flash { 0% { background: #FFFFFF; opacity: 1; } 100% { background: transparent; opacity: 0; } }
-
-        /* Canvas Wrapper untuk Stiker */
-        #canvas-wrapper { width: auto; max-width: 100%; border: 4px solid #000000; box-shadow: 8px 8px 0px 0px #000000; background: #E5E7EB; transition: all 0.3s; position: relative; display: inline-block; overflow: hidden; }
-        .dark #canvas-wrapper { border-color: #FFFFFF; box-shadow: 8px 8px 0px 0px #00FF66; }
-        canvas { display: block; width: 100%; height: auto; max-height: 70vh; }
-        #sticker-area { pointer-events: none; }
-        #sticker-area img { pointer-events: auto; touch-action: none; filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.4)); }
-        .dark #sticker-area img { filter: drop-shadow(4px 4px 0px #00FF66); }
-        .sticker-active { outline: 4px dashed #FFEA00; outline-offset: 4px; }
-        .dark .sticker-active { outline: 4px dashed #00FF66; }
-
-        /* Modern Y2K Brutalist Buttons */
-        .btn-y2k { 
-            border-radius: 8px; 
-            font-weight: 900; 
-            letter-spacing: 0.05em; 
-            text-transform: uppercase; 
-            border: 3px solid #000000; 
-            box-shadow: 4px 4px 0px 0px #000000; 
-            transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1); 
-            user-select: none; 
-            position: relative; 
-        }
-        .dark .btn-y2k { border-color: #FFFFFF; box-shadow: 4px 4px 0px 0px #00FF66; }
-        .btn-y2k:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0px 0px #000000; }
-        .dark .btn-y2k:active:not(:disabled) { box-shadow: 1px 1px 0px 0px #00FF66; transform: translate(3px, 3px); }
-        .btn-y2k:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(100%); transform: none; box-shadow: 0px 0px 0px 0px #000000; }
+        .animate-float { animation: float-smooth 3s ease-in-out infinite; }
         
-        .btn-choice.is-active { background-color: #00FF66 !important; color: #000000 !important; border-color: #000000 !important; box-shadow: inset 4px 4px 0px 0px rgba(0,0,0,0.2) !important; }
-        .dark .btn-choice.is-active { background-color: #FFEA00 !important; border-color: #FFFFFF !important; color: #000000 !important; box-shadow: inset 4px 4px 0px 0px rgba(0,0,0,0.2) !important; }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        .active-dot {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
 
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .editor-container { animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes move-bike {
+            0% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            100% { transform: translateX(-10px); }
+        }
+        .animate-bike { animation: move-bike 4s ease-in-out infinite; }
 
-        #bg-picker { -webkit-appearance: none; border: 3px solid #000000; width: 44px; height: 44px; border-radius: 8px; cursor: pointer; padding: 0; overflow: hidden; box-shadow: 3px 3px 0px #000000;}
-        .dark #bg-picker { border-color: #FFFFFF; box-shadow: 3px 3px 0px #00FF66; }
-        #bg-picker::-webkit-color-swatch-wrapper { padding: 0; }
-        #bg-picker::-webkit-color-swatch { border: none; border-radius: 4px; }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow { animation: spin-slow 4s linear infinite; }
+
+        /* Timeline styling */
+        .timeline-step { position: relative; }
+        .timeline-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 1.25rem; /* 20px */
+            top: 2.5rem;
+            bottom: -0.5rem;
+            width: 2px;
+            background-color: #e2e8f0;
+            z-index: 0;
+        }
+        .timeline-step.active:not(:last-child)::after {
+            background-color: #3b82f6; /* Blue-500 */
+        }
         
-        .font-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-        
-        /* Modern Retro Toast */
-        @keyframes toastSlide { 0% { right: -100%; opacity: 0; } 10% { right: 20px; opacity: 1; } 90% { right: 20px; opacity: 1; } 100% { right: -100%; opacity: 0; } }
-        .toast-show { animation: toastSlide 3.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        
-        .float-anim { animation: float 4s ease-in-out infinite; }
-        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
-        
-        .sticker-thumb { width: 50px; height: 50px; object-fit: contain; cursor: pointer; padding: 4px; border: 3px solid #000000; border-radius: 8px; background: #FFFFFF; box-shadow: 2px 2px 0px #000000; transition: all 0.2s; }
-        .dark .sticker-thumb { border-color: #FFFFFF; background: #1A1A1E; box-shadow: 2px 2px 0px #00FF66; }
-        .sticker-thumb:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0px #FFEA00; border-color: #000000; }
-        .dark .sticker-thumb:hover { box-shadow: 4px 4px 0px #00FF66; border-color: #FFFFFF; }
+        /* Toast animation */
+        .toast-enter { animation: slideIn 0.3s ease-out forwards; }
+        @keyframes slideIn {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
     </style>
 </head>
-<body class="text-black dark:text-white bg-retro-grid transition-colors duration-500 relative min-h-screen">
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Top Marquee Bar (Vibe High-Tech) -->
-    <div class="w-full bg-black text-y2k-green font-mono text-[10px] sm:text-xs py-2.5 border-b-4 border-black dark:border-white overflow-hidden whitespace-nowrap fixed top-0 z-[999] tracking-wider">
-        <div class="animate-marquee inline-block font-bold">
-            ⚡ Cyberpunk SYSTEM v2.5 ⚡ SNAP STUDIO PRO: HYBRID HIGH-TECH Y2K EDITION ⚡ UNLIMITED GIF BURST MODE ENABLED ⚡ CUSTOM STICKER INTEGRATED ⚡ ENJOY YOUR VIBES WITH BGM ⚡ 
-        </div>
-    </div>
-
-    <!-- Retro Toast Notification -->
-    <div id="toast" class="fixed top-[60px] -right-[100%] z-[1000] bg-white dark:bg-[#121214] text-black dark:text-white px-5 py-3.5 border-4 border-black dark:border-white shadow-brutal dark:shadow-brutal-green font-bold text-xs sm:text-sm flex items-center gap-3 transition-all min-w-[280px]">
-        <span id="toast-icon" class="text-xl bg-y2k-yellow text-black px-2 py-1 border-2 border-black font-mono">OK</span>
-        <div class="flex flex-col">
-            <span class="font-mono text-[8px] text-y2k-green uppercase">SYS_LOG_ACTIVE</span>
-            <span id="toast-msg">Pesan disini</span>
-        </div>
-    </div>
-
-    <!-- Music Player (Slick Minimalist Controller) -->
-    <button onclick="toggleMusic()" class="fixed top-[52px] sm:top-[64px] left-4 z-[200] w-12 h-12 bg-y2k-green text-black border-4 border-black rounded-lg flex items-center justify-center shadow-brutal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-brutal-hover transition-all text-xl">
-        <span id="music-icon">🎵</span>
-    </button>
-    <audio id="bg-music" loop>
-        <source src="bgm.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- Theme Toggle (Light / Dark) -->
-    <button onclick="toggleTheme()" class="fixed top-[52px] sm:top-[64px] right-4 z-[200] w-12 h-12 bg-y2k-yellow dark:bg-y2k-green text-black border-4 border-black dark:border-white rounded-lg flex items-center justify-center shadow-brutal dark:shadow-brutal-green hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-brutal-hover transition-all text-xl">
-        <span class="dark:hidden">☀️</span>
-        <span class="hidden dark:block">🌙</span>
-    </button>
-
-    <div id="flash" class="fixed inset-0 z-[200] pointer-events-none"></div>
-
-    <!-- WELCOME SCREEN -->
-    <section id="welcome-screen" class="fixed inset-0 z-[150] flex items-center justify-center p-4 lg:p-6 mt-10">
-        
-        <!-- STIKER MELAYANG CUSTOM (Mengambil dari folder stickers/) -->
-        <img src="float1.png" onerror="this.style.display='none'" class="absolute top-[20%] left-[10%] w-24 sm:w-32 object-contain float-anim hidden sm:block filter drop-shadow-[5px_5px_0_#000000] dark:drop-shadow-[5px_5px_0_#00FF66]" style="animation-delay: 0.2s" alt="Float 1">
-        <img src="float2.png" onerror="this.style.display='none'" class="absolute bottom-[20%] right-[10%] w-24 sm:w-32 object-contain float-anim hidden sm:block filter drop-shadow-[5px_5px_0_#00FF66] dark:drop-shadow-[5px_5px_0_#FFEA00]" style="animation-delay: 0.5s" alt="Float 2">
-        <img src="float3.png" onerror="this.style.display='none'" class="absolute top-[15%] right-[20%] w-16 sm:w-20 object-contain float-anim hidden sm:block filter drop-shadow-[5px_5px_0_#FFEA00] dark:drop-shadow-[5px_5px_0_#FFFFFF]" style="animation-delay: 0.8s" alt="Float 3">
-
-        <div class="w-full max-w-md relative z-10">
-            <!-- Brutalist Window Container -->
-            <div class="brutalist-window">
-                <!-- Window Title Bar -->
-                <div class="window-header">
-                    <span>SNAP_STUDIO_V2.EXE</span>
-                    <span class="tracking-widest cursor-pointer hover:text-y2k-yellow">_ □ X</span>
-                </div>
-                
-                <div class="p-6 sm:p-8 space-y-8 bg-[#FFFFFF] dark:bg-[#16161A]">
-                    <div class="text-center space-y-2 transform -rotate-1 hover:rotate-0 transition-transform duration-300">
-                        <h1 class="text-5xl sm:text-6xl font-black italic tracking-tighter text-black dark:text-white uppercase drop-shadow-[5px_5px_0px_#00FF66] dark:drop-shadow-[5px_5px_0px_#00FF66]" style="font-family: 'Unbounded', sans-serif; -webkit-text-stroke: 2px black;">SNAP<br>STUDIO</h1>
-                        <p class="text-black bg-y2k-yellow text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] mt-2 inline-block px-4 py-1.5 border-3 border-black shadow-brutal-hover">MODERN Y2K EDITION 🐐</p>
-                    </div>
-                    
-                    <div id="step-name" class="space-y-5 pt-2 relative z-10">
-                        <div class="relative">
-                            <span class="absolute -top-3 left-4 bg-y2k-green text-black border-2 border-black px-2 py-0.5 text-[9px] font-black uppercase z-10 shadow-[2px_2px_0_#000]">Input_Name:</span>
-                            <input type="text" id="user-name" placeholder="TULIS NAMAMU DISINI..." class="w-full bg-y2k-lightgray dark:bg-black border-4 border-black dark:border-white p-5 rounded-none text-center font-black outline-none focus:bg-y2k-green/10 dark:focus:bg-y2k-green/20 uppercase transition-all shadow-brutal dark:shadow-brutal-green text-black dark:text-white placeholder-gray-500">
-                        </div>
-                        <button onclick="goToLayoutStep()" class="btn-y2k bg-black text-y2k-green dark:bg-y2k-green dark:text-black w-full py-5 text-base">BOOT SYSTEM 🚀</button>
-                    </div>
-
-                    <div id="step-layout" class="space-y-6 hidden pt-2 relative z-10">
-                        <div class="bg-black dark:bg-white text-y2k-green dark:text-black px-3 py-2 border-l-4 border-y2k-yellow">
-                            <p class="font-mono text-[9px] sm:text-[10px] uppercase animate-blink">SYSTEM_READY // SELECT_FRAMEWAY</p>
-                        </div>
-                        <div class="grid grid-cols-2 gap-4">
-                            <button onclick="selectLayoutAndStart('strip')" class="btn-y2k btn-choice bg-y2k-lightgray dark:bg-y2k-darkgray text-black dark:text-white p-4 sm:p-5 flex flex-col items-center justify-center gap-3 h-32 sm:h-38">
-                                <div class="w-7 h-14 bg-black dark:bg-white flex flex-col gap-1 p-1">
-                                    <div class="bg-y2k-green flex-1"></div><div class="bg-y2k-green flex-1"></div><div class="bg-y2k-green flex-1"></div>
-                                </div>
-                                <span class="text-[9px] sm:text-[10px] font-black tracking-widest">STRIP_3X</span>
-                            </button>
-                            <button onclick="selectLayoutAndStart('grid')" class="btn-y2k btn-choice bg-y2k-lightgray dark:bg-y2k-darkgray text-black dark:text-white p-4 sm:p-5 flex flex-col items-center justify-center gap-3 h-32 sm:h-38">
-                                <div class="w-10 h-10 bg-black dark:bg-white grid grid-cols-2 gap-1 p-1">
-                                    <div class="bg-y2k-green"></div><div class="bg-y2k-green"></div><div class="bg-y2k-green"></div><div class="bg-y2k-green"></div>
-                                </div>
-                                <span class="text-[9px] sm:text-[10px] font-black tracking-widest">GRID_4X</span>
-                            </button>
-                            <button onclick="selectLayoutAndStart('gif')" class="col-span-2 btn-y2k btn-choice bg-y2k-yellow text-black p-4 flex flex-col items-center justify-center gap-2 h-24 hover:bg-y2k-green transition-all">
-                                <div class="text-3xl filter drop-shadow-[2px_2px_0px_#000]">🎞️</div>
-                                <span class="text-xs sm:text-sm font-black tracking-widest">AUTO_BURST_GIF_BOOMERANG</span>
-                            </button>
-                        </div>
-                        <button onclick="backToNameStep()" class="font-mono text-[9px] text-gray-500 hover:text-black dark:hover:text-y2k-green transition-colors block mx-auto mt-2 underline">← CHANGE_USER_ACCESS</button>
-                    </div>
-                </div>
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-md mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="logo-text text-2xl tracking-tighter text-slate-900">
+                CUCI<span class="text-blue-600">SPATU</span>
             </div>
+            <!-- Mode Toggle -->
+            <button onclick="toggleMode()" id="modeToggleBtn" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                Masuk Admin
+            </button>
         </div>
-    </section>
+    </header>
 
-    <!-- MAIN APP - RESPONSIVE -->
-    <main id="main-app" class="hidden w-full flex-col lg:flex-row relative z-10 min-h-screen pt-12">
-        
-        <!-- CAMERA SECTION -->
-        <div id="camera-section" class="w-full lg:w-1/2 lg:sticky lg:top-0 lg:h-screen flex flex-col items-center justify-center p-4 lg:p-8 relative shrink-0">
-            <!-- Retro Monitor Frame -->
-            <div class="relative w-full max-w-md aspect-square brutalist-window overflow-hidden bg-black p-2 sm:p-4 pb-16 sm:pb-20">
-                <div class="w-full h-full border-4 border-y2k-green dark:border-white bg-[#0A0A0C] relative overflow-hidden">
-                    <video id="video" autoplay playsinline class="mirror w-full h-full object-cover"></video>
-                    <div id="countdown-box" class="absolute inset-0 flex items-center justify-center text-[150px]"></div>
-                </div>
+    <!-- Main Content -->
+    <main class="flex-1 max-w-md mx-auto w-full p-4">
+
+        <!-- Info Mode Aktif (Hanya muncul jika offline/lokal) -->
+        <div id="storageAlert" class="hidden bg-amber-50 border border-amber-100 text-amber-800 text-xs p-3 rounded-xl mb-4 flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+                <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                Menggunakan Penyimpanan Lokal (Offline Demo)
+            </span>
+            <button onclick="dismissAlert()" class="text-amber-500 hover:text-amber-700">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+
+        <!-- ================= CUSTOMER VIEW ================= -->
+        <div id="customerView" class="block space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h1 class="text-lg font-bold mb-1 text-slate-900">Lacak Pesanan</h1>
+                <p class="text-sm text-slate-500 mb-4">Masukkan No. Struk untuk melihat progres sepatu kamu.</p>
                 
-                <div id="snap-container" class="absolute bottom-2.5 sm:bottom-4 left-0 right-0 flex justify-center items-center gap-6">
-                    <button onclick="switchCamera()" class="btn-y2k w-11 h-11 bg-y2k-yellow text-black rounded-none flex items-center justify-center text-lg shadow-[2px_2px_0_#000]">🔄</button>
-                    <button id="snap-btn" onclick="takeIndividualSnap()" class="w-20 h-11 sm:w-28 sm:h-13 bg-y2k-green text-black border-3 border-black flex items-center justify-center hover:bg-y2k-yellow active:translate-y-0.5 transition-all shadow-[4px_4px_0px_0px_#000000] font-black text-sm tracking-wider">
-                        CAPTURE
+                <form id="trackForm" onsubmit="handleTrack(event)" class="flex gap-2">
+                    <input type="text" id="trackInput" placeholder="Contoh: INV-001" class="flex-1 bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-xl focus:ring-blue-500 focus:border-blue-500 block w-full p-3 font-medium uppercase" required>
+                    <button type="submit" class="bg-slate-900 text-white px-5 py-3 rounded-xl hover:bg-slate-800 transition flex items-center justify-center">
+                        <i data-lucide="search" class="w-5 h-5"></i>
                     </button>
-                </div>
+                </form>
             </div>
 
-            <div id="capture-controls" class="mt-6 w-full max-w-md flex flex-col items-center gap-3 opacity-0 pointer-events-none transition-all duration-300">
-                <div class="bg-black text-y2k-green font-mono px-4 py-1 text-[9px] border-2 border-y2k-green">SYS: PREVIEW_LOADED_OK</div>
-                <div class="flex gap-4 w-full">
-                    <button onclick="retakePhoto()" class="btn-y2k bg-white dark:bg-black text-black dark:text-white flex-1 px-4 py-3 text-xs sm:text-sm">DELETE</button>
-                    <button onclick="keepPhoto()" class="btn-y2k bg-y2k-green text-black flex-1 px-4 py-3 text-xs sm:text-sm">KEEP_IT</button>
+            <div id="trackingResult" class="hidden bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <!-- GoFood Style Header Banner -->
+                <div class="gofood-bg p-6 text-center border-b border-slate-100 relative overflow-hidden">
+                    <div id="animationContainer" class="h-24 flex items-center justify-center mb-2 relative z-10">
+                        <!-- Icon diinjeksi via JS -->
+                    </div>
+                    <h2 id="statusHeadline" class="text-xl font-bold text-slate-900 relative z-10">Pesanan Diterima</h2>
+                    <p id="statusSubHeadline" class="text-sm text-slate-600 mt-1 relative z-10">Sepatu kamu sudah aman di tangan kami.</p>
+                </div>
+
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+                        <div>
+                            <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold mb-1">No. Resi</p>
+                            <p id="resNo" class="font-bold text-slate-900 uppercase bg-slate-100 px-2 py-1 rounded inline-block">-</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold mb-1">Customer</p>
+                            <p id="resName" class="font-semibold text-slate-800">-</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-6 bg-slate-50 p-3 rounded-xl border border-slate-100 flex items-center gap-3">
+                        <div class="bg-white p-2 rounded-lg shadow-sm border border-slate-100">
+                            <i data-lucide="footprints" class="w-5 h-5 text-blue-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Item yang diproses</p>
+                            <p id="resShoes" class="font-semibold text-slate-900 text-sm"></p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline GoFood Style -->
+                    <div class="relative ml-2 space-y-6" id="timelineContainer">
+                        <!-- Injected by JS -->
+                    </div>
                 </div>
             </div>
+            
+            <div id="notFoundMsg" class="hidden text-center py-8 text-slate-500">
+                <i data-lucide="package-x" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+                <p class="font-medium">Pesanan tidak ditemukan.</p>
+                <p class="text-xs">Pastikan No. Struk yang dimasukkan benar.</p>
+            </div>
+        </div>
 
-            <div id="layout-tools" class="mt-5 w-full max-w-md">
-                <div class="bg-white dark:bg-[#16161A] p-2.5 border-4 border-black dark:border-white flex gap-2 shadow-brutal dark:shadow-brutal-green">
-                    <button onclick="setLayout('strip')" id="btn-strip" class="btn-y2k btn-choice flex-1 py-2 sm:py-3 bg-gray-200 dark:bg-y2k-darkgray text-black dark:text-white text-[10px] sm:text-xs">STRIP</button>
-                    <button onclick="setLayout('grid')" id="btn-grid" class="btn-y2k btn-choice flex-1 py-2 sm:py-3 bg-gray-200 dark:bg-y2k-darkgray text-black dark:text-white text-[10px] sm:text-xs">GRID</button>
-                    <button onclick="setLayout('gif')" id="btn-gif" class="btn-y2k btn-choice flex-1 py-2 sm:py-3 bg-gray-200 dark:bg-y2k-darkgray text-black dark:text-white text-[10px] sm:text-xs">ANIMASI</button>
+
+        <!-- ================= ADMIN VIEW ================= -->
+        <div id="adminView" class="hidden space-y-6">
+            
+            <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-blue-800 text-sm mb-4">
+                <p class="font-semibold flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> Mode Admin Aktif
+                </p>
+            </div>
+
+            <!-- Form Tambah/Update -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-blue-600"></i> Tambah / Update Pesanan
+                </h2>
+                <form id="adminForm" onsubmit="saveOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block mb-1 text-xs font-semibold text-slate-600">No. Struk</label>
+                        <input type="text" id="adminId" placeholder="INV-..." class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-lg block w-full p-2.5 uppercase" required>
+                    </div>
+                    <div>
+                        <label class="block mb-1 text-xs font-semibold text-slate-600">Nama Customer</label>
+                        <input type="text" id="adminName" placeholder="Nama..." class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-lg block w-full p-2.5" required>
+                    </div>
+                    <div>
+                        <label class="block mb-1 text-xs font-semibold text-slate-600">Detail Sepatu</label>
+                        <input type="text" id="adminShoes" placeholder="Nike Air Force (1 Pasang)..." class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-lg block w-full p-2.5" required>
+                    </div>
+                    <div>
+                        <label class="block mb-1 text-xs font-semibold text-slate-600">Status Saat Ini</label>
+                        <select id="adminStatus" class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-lg block w-full p-2.5">
+                            <option value="0">1. Pesanan Diterima</option>
+                            <option value="1">2. Sedang Dicuci</option>
+                            <option value="2">3. Pengeringan & Finishing</option>
+                            <option value="3">4. Siap Diambil/Diantar</option>
+                            <option value="4">5. Selesai</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white font-semibold rounded-lg text-sm px-5 py-3 hover:bg-blue-700 transition">
+                        Simpan Data
+                    </button>
+                </form>
+            </div>
+
+            <!-- Daftar Pesanan -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="font-bold text-slate-900 mb-4 font-semibold">Daftar Pesanan Aktif</h2>
+                <div id="adminOrderList" class="space-y-3">
+                    <!-- Injected by JS -->
                 </div>
             </div>
         </div>
 
-        <!-- EDITING SECTION -->
-        <div id="editing-section" class="w-full lg:w-1/2 bg-[#FFFFFF] dark:bg-[#121214] border-t-4 lg:border-t-0 lg:border-l-4 border-black dark:border-white flex flex-col items-center p-4 lg:p-12 shrink-0 shadow-[-10px_0px_30px_rgba(0,0,0,0.05)]">
-            <div class="w-full max-w-md space-y-8 sm:space-y-10 pb-12">
-                <div class="flex flex-col items-center w-full">
-                    <!-- WRAPPER UNTUK STIKER & KANVAS -->
-                    <div id="canvas-wrapper">
-                        <canvas id="main-canvas"></canvas>
-                        <div id="sticker-area" class="absolute inset-0"></div>
-                    </div>
-                </div>
-
-                <div id="editor-tools" class="hidden editor-container space-y-8 sm:space-y-10">
-                    
-                    <!-- 10 Filter -->
-                    <div class="space-y-4 brutalist-window p-4 sm:p-5">
-                        <div class="window-header !p-1.5 !text-[8px] mb-2 bg-y2k-green text-black">FILTER_MOD.EXE</div>
-                        <div class="grid grid-cols-5 gap-1.5 sm:gap-2 pt-2">
-                            <button onclick="setFilter('none')" data-filter="none" class="btn-y2k btn-choice bg-white dark:bg-black text-black dark:text-white p-1.5 text-[8px] sm:text-[9px]">Normal</button>
-                            <button onclick="setFilter('grayscale(100%)')" data-filter="grayscale(100%)" class="btn-y2k btn-choice bg-white dark:bg-black text-black dark:text-white p-1.5 text-[8px] sm:text-[9px]">B&W</button>
-                            <button onclick="setFilter('sepia(80%)')" data-filter="sepia(80%)" class="btn-y2k btn-choice bg-white dark:bg-black text-black dark:text-white p-1.5 text-[8px] sm:text-[9px]">Sepia</button>
-                            <button onclick="setFilter('contrast(1.4) brightness(0.9)')" data-filter="contrast(1.4) brightness(0.9)" class="btn-y2k btn-choice bg-white dark:bg-black text-black dark:text-white p-1.5 text-[8px] sm:text-[9px]">Vintage</button>
-                            <button onclick="setFilter('hue-rotate(30deg) sepia(20%)')" data-filter="hue-rotate(30deg) sepia(20%)" class="btn-y2k btn-choice bg-white dark:bg-black text-black dark:text-white p-1.5 text-[8px] sm:text-[9px]">Warm</button>
-                            <button onclick="setFilter('sepia(40%) contrast(1.2) brightness(1.1) hue-rotate(-15deg)')" data-filter="sepia(40%) contrast(1.2) brightness(1.1) hue-rotate(-15deg)" class="btn-y2k btn-choice bg-white dark:bg-black text-black dark:text-white p-1.5 text-[8px] sm:text-[9px]">Golden</button>
-                            <button onclick="setFilter('hue-rotate(-50deg) saturate(1.5)')" data-filter="hue-rotate(-50deg) saturate(1.5)" class="btn-y2k btn-choice bg-white dark:bg-black text-black dark:text-white p-1.5 text-[8px] sm:text-[9px]">Emerald</button>
-                            <button onclick="setFilter('opacity(0.8) contrast(0.8) brightness(1.2)')" data-filter="opacity(0.8) contrast(0.8) brightness(1.2)" class="btn-y2k btn-choice bg-white dark:bg-black text-black dark:text-white p-1.5 text-[8px] sm:text-[9px]">Fade</button>
-                            <button onclick="setFilter('hue-rotate(180deg) saturate(0.8)')" data-filter="hue-rotate(180deg) saturate(0.8)" class="btn-y2k btn-choice bg-white dark:bg-black text-black dark:text-white p-1.5 text-[8px] sm:text-[9px]">Cool</button>
-                            <button onclick="setFilter('contrast(1.5) saturate(1.2)')" data-filter="contrast(1.5) saturate(1.2)" class="btn-y2k btn-choice bg-white dark:bg-black text-black dark:text-white p-1.5 text-[8px] sm:text-[9px]">Crisp</button>
-                        </div>
-                    </div>
-
-                    <!-- 20 Fonts -->
-                    <div class="space-y-4 brutalist-window p-4 sm:p-5">
-                        <div class="window-header !p-1.5 !text-[8px] mb-2 bg-y2k-yellow text-black">TYPOGRAPHY.DLL</div>
-                        <div class="font-grid pt-2 grid-cols-4 sm:grid-cols-5">
-                            <button onclick="setFont('Amiri')" data-font="Amiri" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Amiri</button>
-                            <button onclick="setFont('Aref Ruqaa')" data-font="Aref Ruqaa" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Aref Ruq</button>
-                            <button onclick="setFont('Cairo')" data-font="Cairo" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Cairo</button>
-                            <button onclick="setFont('Changa')" data-font="Changa" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Changa</button>
-                            <button onclick="setFont('El Messiri')" data-font="El Messiri" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Messiri</button>
-                            <button onclick="setFont('Katibeh')" data-font="Katibeh" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Katibeh</button>
-                            <button onclick="setFont('Lalezar')" data-font="Lalezar" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Lalezar</button>
-                            <button onclick="setFont('Lateef')" data-font="Lateef" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Lateef</button>
-                            <button onclick="setFont('Mada')" data-font="Mada" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Mada</button>
-                            <button onclick="setFont('Markazi Text')" data-font="Markazi Text" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Markazi</button>
-                            <button onclick="setFont('Mirza')" data-font="Mirza" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Mirza</button>
-                            <button onclick="setFont('Rakkas')" data-font="Rakkas" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Rakkas</button>
-                            <button onclick="setFont('Reem Kufi')" data-font="Reem Kufi" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Reem Kufi</button>
-                            <button onclick="setFont('Tajawal')" data-font="Tajawal" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Tajawal</button>
-                            <button onclick="setFont('Cinzel')" data-font="Cinzel" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Cinzel</button>
-                            <button onclick="setFont('Philosopher')" data-font="Philosopher" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Philos</button>
-                            <button onclick="setFont('Marcellus')" data-font="Marcellus" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Marcellus</button>
-                            <button onclick="setFont('Cormorant Garamond')" data-font="Cormorant Garamond" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[7px] sm:text-[8px]">Garamond</button>
-                            <button onclick="setFont('Press Start 2P')" data-font="Press Start 2P" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[5px] sm:text-[6px]">8-BIT</button>
-                            <button onclick="setFont('Almendra')" data-font="Almendra" class="btn-y2k btn-choice bg-white dark:bg-black p-1.5 text-black dark:text-white text-[8px] sm:text-[9px]">Almendra</button>
-                        </div>
-                    </div>
-
-                    <!-- Caption & BG -->
-                    <div class="space-y-4 brutalist-window p-4 sm:p-5">
-                        <div class="window-header !p-1.5 !text-[8px] mb-2 bg-[#000000] text-y2k-green">CUSTOMIZE_FRAME.INI</div>
-                        <div class="flex gap-2 sm:gap-3 pt-2">
-                            <input type="text" id="custom-text" placeholder="WRITE CAPTION..." maxlength="20" oninput="drawFinal()" class="flex-1 bg-[#FFFFFF] dark:bg-black border-4 border-black dark:border-white p-2.5 sm:p-3 rounded-none text-xs sm:text-sm font-black outline-none focus:bg-y2k-green/10 uppercase text-black dark:text-white shadow-[4px_4px_0_#000000] dark:shadow-[4px_4px_0_#00FF66]">
-                            <input type="color" id="bg-picker" value="#ffffff" oninput="changeBg(this.value)">
-                        </div>
-                    </div>
-
-                    <!-- Sistem Stiker Custom PNG -->
-                    <div class="space-y-4 brutalist-window p-4 sm:p-5">
-                        <div class="window-header !p-1.5 !text-[8px] mb-2 bg-y2k-green text-black flex justify-between">
-                            <span>STICKERS_DIR</span>
-                            <button onclick="document.getElementById('custom-sticker-upload').click()" class="bg-black text-white hover:text-y2k-yellow px-2 border border-white font-black text-[8px]">UPLOAD</button>
-                            <input type="file" id="custom-sticker-upload" accept="image/*" class="hidden" onchange="addCustomStickerFile(event)">
-                        </div>
-
-                        <!-- Tempat Stiker Di-Generate dari Folder (Array) -->
-                        <div id="sticker-png-list" class="flex gap-3 overflow-x-auto pb-4 no-scrollbar pt-2 items-center bg-gray-100 dark:bg-y2k-darkgray p-2.5 border-2 border-black inset-shadow">
-                            <!-- JS akan mengisi area ini -->
-                        </div>
-
-                        <!-- Kontrol Stiker Aktif -->
-                        <div id="sticker-controls" class="hidden flex items-center gap-2 bg-black text-white p-2.5 mt-2 border-4 border-y2k-green shadow-[4px_4px_0_#FFEA00]">
-                            <span class="text-[9px] sm:text-[10px] font-mono">SIZE:</span>
-                            <input type="range" id="sticker-size-slider" min="30" max="300" value="100" class="flex-1" oninput="resizeActiveSticker(this.value)">
-                            <button onclick="deleteActiveSticker()" class="bg-y2k-yellow text-black border-2 border-black text-[9px] sm:text-[10px] px-3 py-1 font-black hover:bg-white hover:text-black transition-colors">DEL</button>
-                        </div>
-                        <p class="font-mono text-[8px] sm:text-[9px] text-gray-500 dark:text-gray-400 mt-2">> Click and drag stickers on the canvas to move/resize.</p>
-                    </div>
-
-                    <!-- Cloud Output Area & Tombol Salin Link -->
-                    <div id="upload-box" class="brutalist-window p-4 sm:p-6 flex flex-col items-center gap-4 hidden bg-y2k-green w-full">
-                         <div id="qr-container" class="bg-white p-2 sm:p-3 border-4 border-black shadow-[4px_4px_0_#FFEA00]">
-                             <img id="qr-code" class="w-28 h-28 sm:w-32 sm:h-32 object-contain" src="" alt="QR">
-                         </div>
-                         <p id="upload-status" class="font-mono text-[10px] sm:text-xs font-black text-black bg-white px-2.5 py-1 border-2 border-black uppercase tracking-widest text-center animate-blink">UPLOADING...</p>
-                         
-                         <button onclick="copyDriveLink()" class="btn-y2k bg-y2k-yellow text-black text-[10px] sm:text-xs px-4 py-3 border-4 border-black w-full flex items-center justify-center gap-2 shadow-brutal">
-                             <span class="text-base sm:text-lg">📋</span> COPY_URL.BAT
-                         </button>
-                    </div>
-
-                    <!-- ACTIONS BUTTONS -->
-                    <div class="space-y-3 pt-4 border-t-4 border-black dark:border-white border-dashed">
-                        
-                        <div class="grid grid-cols-2 gap-2 sm:gap-3">
-                            <button onclick="triggerDownloadHD()" class="btn-y2k bg-white dark:bg-black text-black dark:text-white py-3 sm:py-4 text-[10px] sm:text-xs flex flex-col items-center justify-center gap-1">
-                                <span class="text-lg sm:text-xl">🖼️</span> SAVE_PNG
-                            </button>
-                            <button onclick="triggerDownloadGIF()" class="btn-y2k bg-y2k-green text-black py-3 sm:py-4 text-[10px] sm:text-xs flex flex-col items-center justify-center gap-1">
-                                <span class="text-lg sm:text-xl">🎞️</span> SAVE_GIF
-                            </button>
-                        </div>
-                        
-                        <div class="grid grid-cols-2 gap-2 sm:gap-3 mt-2">
-                            <button onclick="triggerSharePhoto()" class="btn-y2k bg-y2k-yellow text-black py-3 sm:py-4 text-[10px] sm:text-xs flex flex-col items-center justify-center gap-1">
-                                <span class="text-lg sm:text-xl">✨</span> SHARE
-                            </button>
-                            <button id="sync-btn" onclick="processAndUpload()" class="btn-y2k bg-black text-y2k-green dark:bg-white dark:text-black py-3 sm:py-4 text-[10px] sm:text-xs flex flex-col items-center justify-center gap-1">
-                                <span class="text-lg sm:text-xl">☁️</span> UPLOAD_CLOUD
-                            </button>
-                        </div>
-                        
-                        <button onclick="window.location.reload()" class="font-mono bg-black text-white w-full py-3.5 border-4 border-y2k-green text-[9px] sm:text-[10px] mt-4 hover:bg-y2k-green hover:text-black transition-colors">
-                            > REBOOT_SYSTEM
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
     </main>
 
-    <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-3Cg40eElzmYghvBv__8S3xc1GVXrUCGH6CimfKZm0Vmil_Y0CWMKth9W_ka0lZUhzQ/exec"; 
-        const DRIVE_URL = "https://drive.google.com/drive/folders/1wfP3gvg2WOY_mgiBqmuGjuw5Mz-KXxFF";
+    <!-- Modal Password Admin -->
+    <div id="passwordModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl transform transition-all">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                    <i data-lucide="lock" class="w-5 h-5 text-blue-600"></i> Keamanan Admin
+                </h3>
+                <button onclick="closePasswordModal()" class="text-slate-400 hover:text-slate-600 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="checkPassword(event)">
+                <p class="text-sm text-slate-500 mb-4">Masukkan kode akses untuk mengelola pesanan pelanggan.</p>
+                <input type="password" id="adminPasswordInput" placeholder="Password..." class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-xl focus:ring-blue-500 focus:border-blue-500 block w-full p-3 mb-4" required>
+                <button type="submit" class="w-full bg-blue-600 text-white font-semibold rounded-xl text-sm px-5 py-3 hover:bg-blue-700 transition">
+                    Verifikasi Masuk
+                </button>
+            </form>
+        </div>
+    </div>
 
-        // ==========================================
-        // KONFIGURASI NAMA FILE STIKER
-        // ==========================================
-        const DAFTAR_STIKER_PNG = [
-            "1.png", "2.png", "3.png", 
-            "4.png", "5.png", "6.png"
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-lg hidden z-50">
+        Berhasil disalin!
+    </div>
+
+    <script type="module">
+        // Import Firebase SDK
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Data Structure & State
+        const STEPS = [
+            { id: 0, title: "Pesanan Diterima", desc: "Sepatu telah kami terima dan masuk antrean.", icon: "inbox" },
+            { id: 1, title: "Sedang Dicuci", desc: "Sepatu sedang dibersihkan oleh tim ahli kami.", icon: "droplets" },
+            { id: 2, title: "Pengeringan & Finishing", desc: "Proses pengeringan aman dan detail akhir.", icon: "wind" },
+            { id: 3, title: "Siap Diambil/Diantar", desc: "Sepatu sudah wangi dan bersih, siap kembali padamu.", icon: "check-circle-2" },
+            { id: 4, title: "Selesai", desc: "Transaksi selesai. Terima kasih!", icon: "package-check" }
         ];
 
-        const video = document.getElementById('video');
-        const canvas = document.getElementById('main-canvas');
-        const flash = document.getElementById('flash');
-        const bgMusic = document.getElementById('bg-music');
-        
-        let userName = "";
-        let sessionPhotos = [];
-        let rawPhotos = [];
-        let currentLayout = 'strip';
-        let bgColor = '#ffffff';
-        let currentFont = 'Plus Jakarta Sans';
-        let currentFilter = 'none';
-        let lastTempSnap = null;
-        let currentFacingMode = 'user';
-        let activeSticker = null;
-        let isMusicPlaying = false;
-        
-        // Animasi Logic
-        let currentGifFrame = 0;
-        let tempGifSnaps = []; 
-        
-        setInterval(() => {
-            if (currentLayout === 'gif') {
-                if (document.getElementById('capture-controls').classList.contains('opacity-100') && tempGifSnaps.length > 0) {
-                    currentGifFrame++;
-                    drawFinal(true);
-                } else if (sessionPhotos.length > 0) {
-                    currentGifFrame++;
-                    drawFinal();
-                }
-            }
-        }, 600);
+        let isAdminMode = false;
+        let ordersData = JSON.parse(localStorage.getItem('cuciSpatuLocalData')) || {}; 
+        let pendingSearchResi = null;
+        let isUsingCloud = false;
+        const sheetsUrl = "https://script.google.com/macros/s/AKfycbzutq_0Tu7DTXSi5dRKZ3R25HaReRm_eXUdqwFOQxnisvz-Hvg_isdJqu8okantvYF0/exec";
 
-        window.onload = () => {
-            const container = document.getElementById('sticker-png-list');
-            DAFTAR_STIKER_PNG.forEach(src => {
-                const img = document.createElement('img');
-                img.src = src; img.className = 'sticker-thumb'; img.alt = 'Stiker';
-                img.onerror = () => { img.style.display = 'none'; };
-                img.onclick = () => { createStickerElement(src); showCuteToast("STICKER_ADDED.EXE", "🌟"); };
-                container.appendChild(img);
-            });
+        // =========================================================================
+        // 1. DEKLARASI FUNGSI UI DI AWAL
+        // =========================================================================
+
+        window.toggleMode = function() {
+            if (isAdminMode) {
+                // Keluar dari mode Admin (tidak butuh password)
+                isAdminMode = false;
+                updateViewUI();
+            } else {
+                // Masuk mode Admin (tampilkan modal password)
+                const modal = document.getElementById('passwordModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+            }
         };
 
-        document.body.addEventListener('click', () => {
-            if(!isMusicPlaying) {
-                bgMusic.play().then(() => {
-                    isMusicPlaying = true;
-                    document.getElementById('music-icon').innerText = '🎵';
-                }).catch(e => { console.log("Menunggu interaksi manual pengguna"); });
-            }
-        }, { once: true });
+        window.closePasswordModal = function() {
+            const modal = document.getElementById('passwordModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('adminPasswordInput').value = '';
+        };
 
-        function toggleMusic() {
-            if(isMusicPlaying) {
-                bgMusic.pause(); isMusicPlaying = false;
-                document.getElementById('music-icon').innerText = '🔇';
-                showCuteToast("BGM_PAUSED", "🔇");
+        window.checkPassword = function(e) {
+            e.preventDefault();
+            const input = document.getElementById('adminPasswordInput');
+            if (input.value === '210906') {
+                // Password Benar
+                input.value = '';
+                closePasswordModal();
+                isAdminMode = true;
+                updateViewUI();
+                showToast("Berhasil masuk mode Admin");
             } else {
-                bgMusic.play(); isMusicPlaying = true;
-                document.getElementById('music-icon').innerText = '🎵';
-                showCuteToast("BGM_PLAYING", "🎵");
+                // Password Salah
+                showToast("Password salah!");
+                input.focus();
+            }
+        };
+
+        function updateViewUI() {
+            const btn = document.getElementById('modeToggleBtn');
+            if (isAdminMode) {
+                document.getElementById('customerView').classList.add('hidden');
+                document.getElementById('adminView').classList.remove('hidden');
+                btn.innerText = "Ke Mode Lacak";
+                btn.classList.replace('bg-slate-100', 'bg-blue-100');
+                btn.classList.replace('text-slate-600', 'text-blue-700');
+            } else {
+                document.getElementById('customerView').classList.remove('hidden');
+                document.getElementById('adminView').classList.add('hidden');
+                btn.innerText = "Masuk Admin";
+                btn.classList.replace('bg-blue-100', 'bg-slate-100');
+                btn.classList.replace('text-blue-700', 'text-slate-600');
+                
+                window.history.replaceState({}, document.title, window.location.pathname);
             }
         }
 
-        function toggleTheme() {
-            const html = document.documentElement;
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark'); localStorage.setItem('theme', 'light'); showCuteToast("LIGHT_MODE.INI", "☀️");
+        window.handleTrack = function(e, directResi = null) {
+            if(e) e.preventDefault();
+            
+            const inputVal = directResi || document.getElementById('trackInput').value.toUpperCase().trim();
+            const resultDiv = document.getElementById('trackingResult');
+            const notFoundDiv = document.getElementById('notFoundMsg');
+
+            if (ordersData[inputVal]) {
+                const data = ordersData[inputVal];
+                
+                document.getElementById('resNo').innerText = data.id;
+                document.getElementById('resName').innerText = data.name;
+                document.getElementById('resShoes').innerText = data.shoes;
+
+                renderTimeline(data.status);
+
+                resultDiv.classList.remove('hidden');
+                notFoundDiv.classList.add('hidden');
             } else {
-                html.classList.add('dark'); localStorage.setItem('theme', 'dark'); showCuteToast("DARK_MODE.INI", "🌙");
+                resultDiv.classList.add('hidden');
+                notFoundDiv.classList.remove('hidden');
             }
+        };
+
+        window.editOrder = function(id) {
+            const data = ordersData[id];
+            if (data) {
+                document.getElementById('adminId').value = data.id;
+                document.getElementById('adminName').value = data.name;
+                document.getElementById('adminShoes').value = data.shoes;
+                document.getElementById('adminStatus').value = data.status;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        window.copyShareLink = function(id) {
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `${baseUrl}?resi=${id}`;
+            
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(shareUrl).then(() => showToast("Link berhasil disalin!"));
+            } else {
+                let textArea = document.createElement("textarea");
+                textArea.value = shareUrl;
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast("Link berhasil disalin!");
+                } catch (err) {
+                    showToast("Gagal menyalin link.");
+                }
+                document.body.removeChild(textArea);
+            }
+        };
+
+        window.dismissAlert = function() {
+            document.getElementById('storageAlert').classList.add('hidden');
+        };
+
+        // Fungsi Bantuan UI
+        function renderTimeline(currentStatus) {
+            const container = document.getElementById('timelineContainer');
+            const animContainer = document.getElementById('animationContainer');
+            const headline = document.getElementById('statusHeadline');
+            const subHeadline = document.getElementById('statusSubHeadline');
+            
+            container.innerHTML = '';
+            
+            // Konfigurasi Header Animasi ala GoFood
+            const headerConfigs = [
+                { icon: `<i data-lucide="box" class="w-16 h-16 text-blue-600 animate-float drop-shadow-md"></i>`, title: "Pesanan Diterima", desc: "Sip! Sepatu kamu sudah kami terima dengan aman." },
+                { icon: `<i data-lucide="loader" class="w-16 h-16 text-blue-500 animate-spin-slow drop-shadow-md"></i>`, title: "Sedang Dicuci", desc: "Ssshh... Sepatu kamu sedang dimandikan sampai bersih mengkilap." },
+                { icon: `<i data-lucide="wind" class="w-16 h-16 text-sky-500 animate-pulse drop-shadow-md"></i>`, title: "Pengeringan & Finishing", desc: "Proses pengeringan agar tidak bau dan finishing detail." },
+                { icon: `<i data-lucide="bike" class="w-16 h-16 text-indigo-600 animate-bike drop-shadow-md"></i>`, title: "Siap Diambil/Diantar", desc: "Yeay! Sepatu sudah wangi dan siap kembali menemanimu." },
+                { icon: `<div class="bg-green-500 rounded-full p-3 animate-float shadow-lg shadow-green-200"><i data-lucide="check" class="w-10 h-10 text-white"></i></div>`, title: "Selesai", desc: "Terima kasih sudah mempercayakan sepatu kesayanganmu!" }
+            ];
+
+            const currentConfig = headerConfigs[currentStatus];
+            animContainer.innerHTML = currentConfig.icon;
+            headline.innerText = currentConfig.title;
+            subHeadline.innerText = currentConfig.desc;
+
+            STEPS.forEach((step, index) => {
+                const isActive = index <= currentStatus;
+                const isCurrent = index == currentStatus;
+                
+                let dotHtml = '';
+                if (isCurrent) {
+                    dotHtml = `<div class="absolute -left-[9px] top-1 h-5 w-5 rounded-full bg-blue-500 border-4 border-white shadow active-dot z-10"></div>`;
+                } else if (isActive) {
+                    dotHtml = `<div class="absolute -left-[5px] top-1.5 h-3 w-3 rounded-full bg-blue-500 z-10"></div>`;
+                } else {
+                    dotHtml = `<div class="absolute -left-[5px] top-1.5 h-3 w-3 rounded-full bg-slate-200 z-10"></div>`;
+                }
+                
+                const titleColor = isCurrent ? 'text-blue-600 font-bold' : (isActive ? 'text-slate-800 font-semibold' : 'text-slate-400 font-medium');
+                const descColor = isActive ? 'text-slate-600' : 'text-slate-400';
+                
+                // Line connector
+                const lineClass = index !== STEPS.length - 1 ? (isActive && !isCurrent ? 'border-l-2 border-blue-500' : 'border-l-2 border-slate-200') : '';
+
+                const html = `
+                    <div class="relative pl-6 pb-6 ${lineClass} last:pb-0">
+                        ${dotHtml}
+                        <div class="flex items-center gap-2 mb-1">
+                            <i data-lucide="${step.icon}" class="w-4 h-4 ${isCurrent ? 'text-blue-500' : (isActive ? 'text-slate-500' : 'text-slate-300')}"></i>
+                            <h3 class="text-sm ${titleColor}">${step.title}</h3>
+                        </div>
+                        <p class="text-xs ${descColor} leading-relaxed">${step.desc}</p>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+            lucide.createIcons();
         }
 
-        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else { document.documentElement.classList.remove('dark'); }
+        function renderAdminList() {
+            const container = document.getElementById('adminOrderList');
+            container.innerHTML = '';
+            
+            const orders = Object.values(ordersData).sort((a, b) => new Date(b.lastUpdated) - new Date(a.lastUpdated));
 
-        function showCuteToast(msg, icon = "⚠️") {
+            if(orders.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 text-center py-4">Belum ada pesanan aktif saat ini.</p>`;
+                return;
+            }
+
+            orders.forEach(order => {
+                const statusName = STEPS[order.status].title;
+                const statusColor = order.status === 4 ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700';
+
+                const html = `
+                    <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl flex flex-col gap-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="font-bold text-sm text-slate-900">${order.id}</p>
+                                <p class="text-xs text-slate-600">${order.name} - ${order.shoes}</p>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-1 rounded-md ${statusColor}">${statusName}</span>
+                        </div>
+                        <div class="flex gap-2 border-t border-slate-200 pt-3 mt-1">
+                            <button onclick="editOrder('${order.id}')" class="flex-1 bg-white border border-slate-200 text-slate-700 text-xs font-semibold py-2 rounded-lg hover:bg-slate-100 flex items-center justify-center gap-1">
+                                <i data-lucide="edit-3" class="w-3 h-3"></i> Edit
+                            </button>
+                            <button onclick="copyShareLink('${order.id}')" class="flex-1 bg-slate-900 text-white text-xs font-semibold py-2 rounded-lg hover:bg-slate-800 flex items-center justify-center gap-1">
+                                <i data-lucide="link" class="w-3 h-3"></i> Copy Link
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+            lucide.createIcons();
+        }
+
+        function showToast(msg) {
             const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').innerText = msg; document.getElementById('toast-icon').innerText = icon;
-            toast.classList.remove('toast-show'); void toast.offsetWidth; toast.classList.add('toast-show');
-        }
-
-        function copyDriveLink() {
-            try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    navigator.clipboard.writeText(DRIVE_URL); showCuteToast("URL_COPIED_TO_CLIPBOARD", "📋");
-                } else {
-                    let tempInput = document.createElement("input"); tempInput.value = DRIVE_URL;
-                    document.body.appendChild(tempInput); tempInput.select(); document.execCommand("copy");
-                    document.body.removeChild(tempInput); showCuteToast("URL_COPIED_TO_CLIPBOARD", "📋");
-                }
-            } catch (err) { showCuteToast("COPY_FAILED", "⚠️"); }
-        }
-
-        canvas.addEventListener('click', () => { setActiveSticker(null); });
-
-        function addCustomStickerFile(event) {
-            const file = event.target.files[0];
-            if(!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) { createStickerElement(e.target.result); showCuteToast("FILE_UPLOADED_SUCCESS", "📁"); }
-            reader.readAsDataURL(file); event.target.value = ''; 
-        }
-
-        function createStickerElement(src) {
-            const img = document.createElement('img');
-            img.src = src; img.className = 'absolute cursor-move select-none drop-shadow-[4px_4px_0_#000000] z-50'; img.style.width = '100px'; 
-            const area = document.getElementById('sticker-area');
-            img.style.top = (area.offsetHeight / 2 - 50) + 'px'; img.style.left = (area.offsetWidth / 2 - 50) + 'px';
-            img.onload = () => { area.appendChild(img); makeDraggable(img); setActiveSticker(img); };
-        }
-
-        function setActiveSticker(imgElement) {
-            if(activeSticker) activeSticker.classList.remove('sticker-active');
-            activeSticker = imgElement;
-            const controls = document.getElementById('sticker-controls');
-            if(activeSticker) {
-                activeSticker.classList.add('sticker-active'); controls.classList.remove('hidden');
-                document.getElementById('sticker-size-slider').value = parseInt(activeSticker.style.width);
-            } else { controls.classList.add('hidden'); }
-        }
-
-        function resizeActiveSticker(val) { if(activeSticker) { activeSticker.style.width = val + 'px'; } }
-        function deleteActiveSticker() { if(activeSticker) { activeSticker.remove(); setActiveSticker(null); } }
-
-        function makeDraggable(el) {
-            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
-            el.onmousedown = dragMouseDown; el.ontouchstart = dragMouseDown;
-
-            function dragMouseDown(e) {
-                e.preventDefault(); setActiveSticker(el);
-                let clientX = e.clientX || (e.touches && e.touches[0].clientX); let clientY = e.clientY || (e.touches && e.touches[0].clientY);
-                pos3 = clientX; pos4 = clientY;
-                document.onmouseup = closeDragElement; document.ontouchend = closeDragElement;
-                document.onmousemove = elementDrag; document.ontouchmove = elementDrag;
-            }
-
-            function elementDrag(e) {
-                e.preventDefault();
-                let clientX = e.clientX || (e.touches && e.touches[0].clientX); let clientY = e.clientY || (e.touches && e.touches[0].clientY);
-                pos1 = pos3 - clientX; pos2 = pos4 - clientY; pos3 = clientX; pos4 = clientY;
-                el.style.top = (el.offsetTop - pos2) + "px"; el.style.left = (el.offsetLeft - pos1) + "px";
-            }
-
-            function closeDragElement() {
-                document.onmouseup = null; document.onmousemove = null; document.ontouchend = null; document.ontouchmove = null;
-            }
-        }
-
-        function getMergedExportCanvas() {
-            setActiveSticker(null); 
-            drawFinal(); 
-            const ctx = canvas.getContext('2d');
-            const area = document.getElementById('sticker-area');
-            const stickers = area.children;
-            const scaleX = canvas.width / area.offsetWidth;
-            const scaleY = canvas.height / area.offsetHeight;
-            const areaRect = area.getBoundingClientRect();
-
-            for (let i = 0; i < stickers.length; i++) {
-                const img = stickers[i];
-                const imgRect = img.getBoundingClientRect();
-                const x = (imgRect.left - areaRect.left) * scaleX;
-                const y = (imgRect.top - areaRect.top) * scaleY;
-                const w = imgRect.width * scaleX;
-                const h = imgRect.height * scaleY;
-                ctx.drawImage(img, x, y, w, h);
-            }
-            return canvas.toDataURL('image/png', 1.0);
-        }
-
-        function triggerDownloadHD() {
-            if (sessionPhotos.length === 0) return;
-            const link = document.createElement('a');
-            link.download = `EID-SNAP-${userName}-${Date.now()}.png`;
-            link.href = getMergedExportCanvas(); 
-            link.click();
-            drawFinal(); 
-            showCuteToast("IMAGE_SAVED.PNG", "💾");
-        }
-
-        function triggerDownloadGIF() {
-            if (sessionPhotos.length === 0) return;
-            showCuteToast("COMPILING_GIF... PLEASE_WAIT", "🎞️");
+            toast.innerText = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-enter');
             
-            let frames = [];
-            let originalFrame = currentGifFrame;
-            let originalLayout = currentLayout;
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-enter');
+            }, 3000);
+        }
 
-            if (currentLayout !== 'gif') currentLayout = 'gif'; 
-
-            for(let i=0; i<sessionPhotos.length; i++) {
-                currentGifFrame = i;
-                frames.push(getMergedExportCanvas());
+        function checkUrlParameter() {
+            const params = new URLSearchParams(window.location.search);
+            const resi = params.get('resi');
+            if (resi) {
+                document.getElementById('trackInput').value = resi;
+                pendingSearchResi = resi.toUpperCase().trim();
             }
-
-            currentLayout = originalLayout; currentGifFrame = originalFrame; drawFinal();
-
-            gifshot.createGIF({
-                images: frames, interval: 0.6, gifWidth: 800, gifHeight: 1000, numWorkers: 2
-            }, function(obj) {
-                if(!obj.error) {
-                    let link = document.createElement('a');
-                    link.download = `EID-ANIMATION-${userName}-${Date.now()}.gif`;
-                    link.href = obj.image; link.click();
-                    showCuteToast("ANIMATION_SAVED.GIF", "🎉");
-                } else {
-                    showCuteToast("GIF_COMPILATION_ERROR", "⚠️");
-                }
-            });
         }
 
-        async function triggerSharePhoto() {
-            if (sessionPhotos.length === 0) return;
-            if (!navigator.share) { showCuteToast("SHARE_API_NOT_SUPPORTED", "🥲"); return; }
-            try {
-                const blob = await (await fetch(getMergedExportCanvas())).blob();
-                const file = new File([blob], `EID-SNAP-${userName}.png`, { type: 'image/png' });
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({ title: '✨ Eid Studio ✨', text: `Selamat Idul Adha! Lihat hasil photobooth aku nih! 🐐🌙`, files: [file] });
-                    showCuteToast("SHARE_SUCCESS", "🚀");
-                } else { showCuteToast("SHARE_FILE_NOT_SUPPORTED", "🥲"); }
-            } catch (err) { showCuteToast("SHARE_PROCESS_ABORTED", "⚠️"); } 
-            finally { drawFinal(); }
-        }
 
-        async function initCamera(facingMode = 'user') {
-            if (video.srcObject) { video.srcObject.getTracks().forEach(track => track.stop()); }
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facingMode, aspectRatio: 1/1, width: 1080, height: 1080 }, audio: false });
-                video.srcObject = stream;
-                if(facingMode === 'user') video.classList.add('mirror'); else video.classList.remove('mirror');
-            } catch (e) { alert("CAMERA_NOT_DETECTED"); }
-        }
+        // =========================================================================
+        // 2. INISIASI KONEKSI CLOUD (FIREBASE) DENGAN AUTO-FALLBACK LOKAL
+        // =========================================================================
+        
+        let firestoreDb = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'cuci-spatu-app';
 
-        function switchCamera() { currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user'; initCamera(currentFacingMode); }
-
-        function goToLayoutStep() {
-            userName = document.getElementById('user-name').value.trim().toUpperCase() || "GUEST";
-            document.getElementById('step-name').classList.add('hidden'); document.getElementById('step-layout').classList.remove('hidden');
-            if(!isMusicPlaying) { bgMusic.play().then(()=> { isMusicPlaying=true; document.getElementById('music-icon').innerText = '🎵'; }).catch(e=>{}); }
-        }
-
-        function backToNameStep() { document.getElementById('step-layout').classList.add('hidden'); document.getElementById('step-name').classList.remove('hidden'); }
-
-        function selectLayoutAndStart(layout) {
-            document.getElementById('welcome-screen').classList.add('hidden');
-            document.getElementById('main-app').classList.remove('hidden', 'flex'); document.getElementById('main-app').classList.add('flex');
-            setLayout(layout); initCamera(currentFacingMode); syncActiveChoiceUI();
-        }
-
-        function setLayout(l) {
-            currentLayout = l;
-            document.querySelectorAll('#btn-strip, #btn-grid, #btn-gif').forEach(b => b.classList.remove('is-active'));
-            const btn = document.getElementById(`btn-${l}`); if (btn) btn.classList.add('is-active');
-            drawFinal();
-        }
-
-        // Font Mapping & Selection
-        function setFont(f) {
-            currentFont = f;
-            document.querySelectorAll('[data-font]').forEach(b => b.classList.remove('is-active'));
-            const active = document.querySelector(`[data-font="${CSS.escape(f)}"]`); if (active) active.classList.add('is-active');
-            drawFinal();
-        }
-
-        function setFilter(f) {
-            currentFilter = f;
-            document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('is-active'));
-            const active = document.querySelector(`[data-filter="${CSS.escape(f)}"]`); if (active) active.classList.add('is-active');
-            drawFinal();
-        }
-
-        function changeBg(c) { bgColor = c; drawFinal(); }
-
-        async function takeIndividualSnap() {
-            const max = currentLayout === 'strip' ? 3 : 4;
-            if(sessionPhotos.length >= max) return;
+        try {
+            // Deteksi konfigurasi runtime
+            const hasCloudConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
             
-            document.getElementById('snap-btn').disabled = true;
-            await countdown(3); 
+            if (hasCloudConfig) {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                firestoreDb = getFirestore(app);
+                isUsingCloud = true;
 
-            if (currentLayout === 'gif') {
-                tempGifSnaps = [];
-                for(let i=0; i<4; i++) {
-                    triggerFlash();
-                    const temp = document.createElement('canvas'); temp.width = 800; temp.height = 800; const ctx = temp.getContext('2d');
-                    if(currentFacingMode === 'user') { ctx.translate(800, 0); ctx.scale(-1, 1); }
-                    
-                    const size = Math.min(video.videoWidth, video.videoHeight);
-                    const startX = (video.videoWidth - size) / 2; const startY = (video.videoHeight - size) / 2;
-                    ctx.drawImage(video, startX, startY, size, size, 0, 0, 800, 800);
-                    
-                    tempGifSnaps.push(temp);
-                    if(i < 3) await new Promise(r => setTimeout(r, 600));
-                }
-                drawFinal(true); toggleOverlay(true);
-            } else {
-                triggerFlash();
-                const temp = document.createElement('canvas'); temp.width = 800; temp.height = 800; const ctx = temp.getContext('2d');
-                if(currentFacingMode === 'user') { ctx.translate(800, 0); ctx.scale(-1, 1); }
-                
-                const size = Math.min(video.videoWidth, video.videoHeight);
-                const startX = (video.videoWidth - size) / 2; const startY = (video.videoHeight - size) / 2;
-                ctx.drawImage(video, startX, startY, size, size, 0, 0, 800, 800);
-                
-                lastTempSnap = temp; drawFinal(true); toggleOverlay(true);
-            }
-        }
-
-        function toggleOverlay(show) {
-            const c = document.getElementById('capture-controls'); const s = document.getElementById('snap-container'); const lt = document.getElementById('layout-tools');
-            if(show) { 
-                c.classList.remove('pointer-events-none'); c.classList.add('opacity-100'); s.classList.add('hidden'); lt.classList.add('hidden'); video.pause(); 
-            } else { 
-                c.classList.add('pointer-events-none'); c.classList.remove('opacity-100'); s.classList.remove('hidden'); lt.classList.remove('hidden'); video.play(); document.getElementById('snap-btn').disabled = false; 
-            }
-        }
-
-        function keepPhoto() {
-            if (currentLayout === 'gif') {
-                sessionPhotos = [...tempGifSnaps]; 
-                tempGifSnaps.forEach(snap => rawPhotos.push(snap.toDataURL('image/png').split(',')[1]));
-                tempGifSnaps = [];
-            } else {
-                sessionPhotos.push(lastTempSnap); rawPhotos.push(lastTempSnap.toDataURL('image/png').split(',')[1]);
-                lastTempSnap = null;
-            }
-            toggleOverlay(false); drawFinal();
-            
-            const max = currentLayout === 'strip' ? 3 : 4;
-            if(sessionPhotos.length >= max) {
-                document.getElementById('editor-tools').classList.remove('hidden');
-                setTimeout(() => { document.getElementById('editing-section').scrollIntoView({ behavior: 'smooth' }); }, 100);
-            }
-        }
-
-        function retakePhoto() { lastTempSnap = null; tempGifSnaps = []; toggleOverlay(false); drawFinal(); }
-
-        function syncActiveChoiceUI() {
-            document.querySelectorAll('#btn-strip, #btn-grid, #btn-gif').forEach(b => b.classList.remove('is-active'));
-            const layoutBtn = document.getElementById(`btn-${currentLayout}`); if (layoutBtn) layoutBtn.classList.add('is-active');
-
-            document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('is-active'));
-            const filterBtn = document.querySelector(`[data-filter="${CSS.escape(currentFilter)}"]`); if (filterBtn) filterBtn.classList.add('is-active');
-
-            document.querySelectorAll('[data-font]').forEach(b => b.classList.remove('is-active'));
-            const fontBtn = document.querySelector(`[data-font="${CSS.escape(currentFont)}"]`); if (fontBtn) fontBtn.classList.add('is-active');
-        }
-
-        function countdown(sec) {
-            const box = document.getElementById('countdown-box');
-            return new Promise(resolve => {
-                let t = sec; let timer = setInterval(() => { box.innerText = t; if (t <= 0) { clearInterval(timer); box.innerText = ''; resolve(); } t--; }, 1000);
-            });
-        }
-
-        function triggerFlash() { flash.classList.add('flash-active'); setTimeout(() => flash.classList.remove('flash-active'), 400); }
-
-        function drawFinal(isPreview = false) {
-            const ctx = canvas.getContext('2d');
-            const isStrip = currentLayout === 'strip';
-            const isGif = currentLayout === 'gif';
-            
-            canvas.width = isStrip ? 400 : 800;
-            canvas.height = isStrip ? 1200 : (isGif ? 1000 : 860); 
-            
-            ctx.fillStyle = bgColor;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Brutalist Grid Pattern on Canvas Background (High Tech Theme)
-            ctx.fillStyle = (document.documentElement.classList.contains('dark')) ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)';
-            for (let i = 0; i < canvas.width; i += 20) {
-                for (let j = 0; j < canvas.height; j += 20) {
-                    ctx.fillRect(i, j, 1, 1);
-                }
-            }
-            
-            // Outline border for canvas
-            ctx.strokeStyle = '#000000'; ctx.lineWidth = 10; ctx.strokeRect(0,0, canvas.width, canvas.height);
-
-            if (isGif) {
-                let imgToDraw = null; let isTemp = false;
-                if (isPreview && tempGifSnaps.length > 0) { imgToDraw = tempGifSnaps[currentGifFrame % tempGifSnaps.length]; isTemp = true; } 
-                else if (sessionPhotos.length > 0) { imgToDraw = sessionPhotos[currentGifFrame % sessionPhotos.length]; }
-
-                if (imgToDraw) {
-                    ctx.save(); if(!isTemp) ctx.filter = currentFilter;
-                    ctx.drawImage(imgToDraw, 0, 0, 800, 800, 50, 50, 700, 700);
-                    ctx.strokeStyle = '#000000'; ctx.lineWidth = 12; ctx.strokeRect(50, 50, 700, 700); // Brutalist photo frame
-                    if(isTemp) { ctx.strokeStyle = '#00FF66'; ctx.lineWidth = 8; ctx.strokeRect(54, 54, 692, 692); }
-                    ctx.restore();
-                } else {
-                    ctx.fillStyle = '#000000'; ctx.fillRect(50, 50, 700, 700);
-                }
-            } else {
-                const maxSlots = isStrip ? 3 : 4;
-                for(let i=0; i < maxSlots; i++) {
-                    const x = isStrip ? 20 : (i % 2 === 0 ? 20 : 410);
-                    const y = isStrip ? (20 + (i * 380)) : (i < 2 ? 20 : 410);
-                    
-                    let imgToDraw = sessionPhotos[i]; let isTemp = false;
-                    if(!imgToDraw && isPreview && i === sessionPhotos.length) { imgToDraw = lastTempSnap; isTemp = true; }
-
-                    if(!imgToDraw) {
-                        ctx.fillStyle = '#000000'; ctx.fillRect(x, y, 360, 360);
-                    } else {
-                        ctx.save(); if(!isTemp) ctx.filter = currentFilter;
-                        ctx.drawImage(imgToDraw, 0, 0, 800, 800, x, y, 360, 360);
-                        ctx.strokeStyle = '#000000'; ctx.lineWidth = 10; ctx.strokeRect(x, y, 360, 360); // Brutalist photo frame
-                        if(isTemp) { ctx.strokeStyle = '#00FF66'; ctx.lineWidth = 8; ctx.strokeRect(x+4, y+4, 352, 352); }
-                        ctx.restore();
+                async function initAuth() {
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    } catch (error) {
+                        enableOfflineFallback("Koneksi gagal, beralih ke Lokal.");
                     }
                 }
-            }
 
-            const r = parseInt(bgColor.slice(1,3), 16); const g = parseInt(bgColor.slice(3,5), 16); const b = parseInt(bgColor.slice(5,7), 16);
-            const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-            const textColor = brightness > 128 ? '#000000' : '#FFFFFF';
-
-            ctx.font = `bold 28px "${currentFont}"`; ctx.textAlign = 'center';
-            const txt = document.getElementById('custom-text').value.toUpperCase() || `EID STUDIO x ${userName}`;
-
-            // Draw text with brutalist drop shadow
-            ctx.fillStyle = textColor === '#000000' ? '#FFFFFF' : '#000000';
-            ctx.fillText(txt, canvas.width / 2 + 2, canvas.height - 33);
-            ctx.fillStyle = textColor;
-            ctx.fillText(txt, canvas.width / 2, canvas.height - 35);
-        }
-
-        async function processAndUpload() {
-            const btn = document.getElementById('sync-btn'); const status = document.getElementById('upload-status'); const box = document.getElementById('upload-box');
-            btn.disabled = true; btn.innerText = "UPLOADING_DATA..."; box.classList.remove('hidden');
-            const sessionID = `${userName}-${Date.now()}`;
-
-            for(let i=0; i<rawPhotos.length; i++) {
-                status.innerText = `SYNC FILE ${i+1}/${rawPhotos.length}...`;
-                await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ sessionID, base64: rawPhotos[i], fileName: `RAW-${i+1}.png` })});
-            }
-            
-            status.innerText = "RENDERING_FINAL_OUTPUT...";
-            
-            if (currentLayout === 'gif') {
-                let frames = []; let originalFrame = currentGifFrame;
-                for(let i=0; i<sessionPhotos.length; i++) { currentGifFrame = i; frames.push(getMergedExportCanvas()); }
-                currentGifFrame = originalFrame; drawFinal();
-
-                gifshot.createGIF({
-                    images: frames, interval: 0.6, gifWidth: 800, gifHeight: 1000, numWorkers: 2
-                }, async function(obj) {
-                    if(!obj.error) {
-                        let finalBase64 = obj.image.split(',')[1];
-                        await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ sessionID, base64: finalBase64, fileName: `RESULT-${userName}.gif` })});
-                        suksesUpload();
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (user) {
+                        setupFirestoreListener(); 
                     }
                 });
-            } else {
-                const finalBase64 = getMergedExportCanvas().split(',')[1];
-                await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ sessionID, base64: finalBase64, fileName: `RESULT-${userName}.png` })});
-                suksesUpload();
-            }
 
-            function suksesUpload() {
-                status.innerText = "UPLOAD_COMPLETE_OK";
-                document.getElementById('qr-code').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(DRIVE_URL)}`;
-                btn.innerHTML = "<span class='text-lg sm:text-xl'>✅</span> SUCCESS";
-                drawFinal(); showCuteToast("SYNC_COMPLETE", "☁️");
+                function setupFirestoreListener() {
+                    if (!currentUser || !firestoreDb) return;
+                    
+                    const ordersRef = collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'orders');
+                    
+                    onSnapshot(ordersRef, (snapshot) => {
+                        ordersData = {};
+                        snapshot.forEach(doc => {
+                            ordersData[doc.id] = doc.data();
+                        });
+                        
+                        // Simpan backup lokal untuk performa cepat
+                        localStorage.setItem('cuciSpatuLocalData', JSON.stringify(ordersData));
+                        renderAdminList();
+                        
+                        if (pendingSearchResi) {
+                            window.handleTrack(null, pendingSearchResi);
+                            pendingSearchResi = null; 
+                        } else {
+                            const currentTrackId = document.getElementById('resNo').innerText;
+                            if (currentTrackId && currentTrackId !== '-' && ordersData[currentTrackId]) {
+                                renderTimeline(ordersData[currentTrackId].status);
+                            }
+                        }
+                    }, (error) => {
+                        enableOfflineFallback("Hak akses bermasalah, beralih ke Lokal.");
+                    });
+                }
+
+                initAuth();
+            } else {
+                enableOfflineFallback();
+            }
+        } catch (e) {
+            enableOfflineFallback();
+        }
+
+        function enableOfflineFallback(reason = "") {
+            isUsingCloud = false;
+            document.getElementById('storageAlert').classList.remove('hidden');
+            ordersData = JSON.parse(localStorage.getItem('cuciSpatuLocalData')) || {};
+            renderAdminList();
+            
+            if (pendingSearchResi) {
+                window.handleTrack(null, pendingSearchResi);
+                pendingSearchResi = null;
             }
         }
+
+        // =========================================================================
+        // 3. FUNGSI SIMPAN DATA (CLOUD & LOKAL HYBRID)
+        // =========================================================================
+        
+        async function syncFromGoogleSheets() {
+            if (!sheetsUrl) return;
+            try {
+                const response = await fetch(sheetsUrl);
+                const data = await response.json();
+                if (data && data.status === 'success' && data.data) {
+                    data.data.forEach(item => { ordersData[item.id] = item; });
+                    localStorage.setItem('cuciSpatuLocalData', JSON.stringify(ordersData));
+                    renderAdminList();
+                }
+            } catch (error) {
+                console.error("Gagal tarik data dari Spreadsheet:", error);
+            }
+        }
+
+        window.saveOrder = async function(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('adminId').value.toUpperCase().trim();
+            const name = document.getElementById('adminName').value.trim();
+            const shoes = document.getElementById('adminShoes').value.trim();
+            const status = parseInt(document.getElementById('adminStatus').value);
+            const lastUpdated = new Date().toISOString();
+
+            const orderPayload = { id, name, shoes, status, lastUpdated };
+
+            // Optimistic UI Update (Langsung tampil di lokal)
+            ordersData[id] = orderPayload;
+            localStorage.setItem('cuciSpatuLocalData', JSON.stringify(ordersData));
+            renderAdminList();
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = "Menyimpan...";
+            btn.disabled = true;
+
+            // 1. Simpan ke Google Sheets jika URL di-set
+            if (sheetsUrl) {
+                try {
+                    await fetch(sheetsUrl, {
+                        method: 'POST',
+                        mode: 'no-cors', // Penting untuk mem-bypass CORS Google Script di Web App
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(orderPayload)
+                    });
+                    showToast("Berhasil disinkron ke Spreadsheet!");
+                } catch (error) {
+                    showToast("Disimpan lokal (Gagal konek Spreadsheet)");
+                }
+            }
+
+            // 2. Simpan ke Firebase Database bawaan jika aktif (Sebagai backup)
+            if (isUsingCloud && currentUser && firestoreDb) {
+                try {
+                    const docRef = doc(firestoreDb, 'artifacts', appId, 'public', 'data', 'orders', id);
+                    await setDoc(docRef, orderPayload);
+                    if (!sheetsUrl) showToast("Tersimpan di Cloud!");
+                } catch (error) {
+                    if (!sheetsUrl) showToast("Gagal menyimpan ke Cloud.");
+                }
+            } else if (!sheetsUrl) {
+                showToast("Pesanan disimpan di Lokal!");
+            }
+
+            document.getElementById('adminForm').reset();
+            btn.innerText = originalText;
+            btn.disabled = false;
+        };
+
+        // Saat Halaman Pertama Dibuka
+        window.onload = () => {
+            checkUrlParameter();
+            renderAdminList(); 
+            if(sheetsUrl) syncFromGoogleSheets();
+        };
+
+        /*
+        ====================================================================
+        PETUNJUK GOOGLE APPS SCRIPT (Copy-Paste ini ke script.google.com)
+        ====================================================================
+        1. Buka Google Spreadsheet baru, klik Ekstensi -> Apps Script.
+        2. Paste kode di bawah ini, lalu klik Terapkan (Deploy) -> Deployment Baru.
+        3. Pilih jenis 'Aplikasi Web', set akses ke 'Siapa saja' (Anyone).
+        4. Copy URL yang dihasilkan dan masukkan ke kolom Integrasi di halaman Admin aplikasi ini.
+
+        function doPost(e) {
+          var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+          var data = JSON.parse(e.postData.contents);
+          
+          var values = sheet.getDataRange().getValues();
+          var isUpdated = false;
+          
+          for (var i = 1; i < values.length; i++) {
+            if (values[i][0] == data.id) {
+              sheet.getRange(i + 1, 1, 1, 5).setValues([[data.id, data.name, data.shoes, data.status, data.lastUpdated]]);
+              isUpdated = true;
+              break;
+            }
+          }
+          if (!isUpdated) sheet.appendRow([data.id, data.name, data.shoes, data.status, data.lastUpdated]);
+          return ContentService.createTextOutput(JSON.stringify({"status": "success"})).setMimeType(ContentService.MimeType.JSON);
+        }
+
+        function doGet(e) {
+          var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+          var values = sheet.getDataRange().getValues();
+          var result = [];
+          for (var i = 1; i < values.length; i++) {
+            result.push({ id: values[i][0], name: values[i][1], shoes: values[i][2], status: parseInt(values[i][3]), lastUpdated: values[i][4] });
+          }
+          return ContentService.createTextOutput(JSON.stringify({"status": "success", "data": result})).setMimeType(ContentService.MimeType.JSON);
+        }
+        ====================================================================
+        */
     </script>
 </body>
 </html>
