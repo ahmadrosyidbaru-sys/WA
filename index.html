@@ -115,6 +115,12 @@
                 </form>
             </div>
 
+            <!-- Loading State Baru -->
+            <div id="loadingState" class="hidden bg-white p-10 rounded-2xl shadow-sm border border-slate-100 text-center">
+                <i data-lucide="loader-2" class="w-10 h-10 text-blue-500 animate-spin mx-auto mb-3"></i>
+                <p class="text-sm font-medium text-slate-600 animate-pulse">Sedang mencari data pesanan...</p>
+            </div>
+
             <div id="trackingResult" class="hidden bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                 <!-- GoFood Style Header Banner -->
                 <div class="gofood-bg p-6 text-center border-b border-slate-100 relative overflow-hidden">
@@ -171,23 +177,24 @@
                 </p>
             </div>
 
-            <!-- Form Tambah/Update -->
+            <!-- Form Update Saja (Sesuai Permintaan) -->
             <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
                 <h2 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
-                    <i data-lucide="plus-circle" class="w-5 h-5 text-blue-600"></i> Tambah / Update Pesanan
+                    <i data-lucide="edit-3" class="w-5 h-5 text-blue-600"></i> Update Status Pesanan
                 </h2>
                 <form id="adminForm" onsubmit="saveOrder(event)" class="space-y-4">
                     <div>
                         <label class="block mb-1 text-xs font-semibold text-slate-600">No. Struk</label>
-                        <input type="text" id="adminId" placeholder="INV-..." class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-lg block w-full p-2.5 uppercase" required>
+                        <!-- Dibuat readonly karena admin di sini hanya untuk update, bukan input baru -->
+                        <input type="text" id="adminId" placeholder="Pilih dari daftar di bawah..." class="bg-slate-100 border border-slate-200 text-slate-500 text-sm rounded-lg block w-full p-2.5 uppercase cursor-not-allowed" readonly required>
                     </div>
                     <div>
                         <label class="block mb-1 text-xs font-semibold text-slate-600">Nama Customer</label>
-                        <input type="text" id="adminName" placeholder="Nama..." class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-lg block w-full p-2.5" required>
+                        <input type="text" id="adminName" placeholder="Otomatis terisi..." class="bg-slate-100 border border-slate-200 text-slate-500 text-sm rounded-lg block w-full p-2.5 cursor-not-allowed" readonly required>
                     </div>
                     <div>
                         <label class="block mb-1 text-xs font-semibold text-slate-600">Detail Sepatu</label>
-                        <input type="text" id="adminShoes" placeholder="Nike Air Force (1 Pasang)..." class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-lg block w-full p-2.5" required>
+                        <input type="text" id="adminShoes" placeholder="Otomatis terisi..." class="bg-slate-100 border border-slate-200 text-slate-500 text-sm rounded-lg block w-full p-2.5 cursor-not-allowed" readonly required>
                     </div>
                     <div>
                         <label class="block mb-1 text-xs font-semibold text-slate-600">Status Saat Ini</label>
@@ -199,8 +206,12 @@
                             <option value="4">5. Selesai</option>
                         </select>
                     </div>
+                    <div>
+                        <label class="block mb-1 text-xs font-semibold text-slate-600">Link Bukti Selesai (Drive/Foto) - <span class="text-slate-400 font-normal">Opsional</span></label>
+                        <input type="url" id="adminProofLink" placeholder="https://drive.google.com/..." class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-lg block w-full p-2.5">
+                    </div>
                     <button type="submit" class="w-full bg-blue-600 text-white font-semibold rounded-lg text-sm px-5 py-3 hover:bg-blue-700 transition">
-                        Simpan Data
+                        Update Pesanan
                     </button>
                 </form>
             </div>
@@ -264,7 +275,7 @@
         let ordersData = JSON.parse(localStorage.getItem('cuciSpatuLocalData')) || {}; 
         let pendingSearchResi = null;
         let isUsingCloud = false;
-        const sheetsUrl = "https://script.google.com/macros/s/AKfycbzutq_0Tu7DTXSi5dRKZ3R25HaReRm_eXUdqwFOQxnisvz-Hvg_isdJqu8okantvYF0/exec";
+        const sheetsUrl = "https://script.google.com/macros/s/AKfycbz8xKi4xkjDw-Gb6TCjuPD8qYDbvUNJPl8gxOgX-DNa39UL6EUBkCwx8bbfqX77C8fS/exec";
 
         // =========================================================================
         // 1. DEKLARASI FUNGSI UI DI AWAL
@@ -327,28 +338,45 @@
             }
         }
 
-        window.handleTrack = function(e, directResi = null) {
+        window.handleTrack = async function(e, directResi = null) {
             if(e) e.preventDefault();
             
             const inputVal = directResi || document.getElementById('trackInput').value.toUpperCase().trim();
             const resultDiv = document.getElementById('trackingResult');
             const notFoundDiv = document.getElementById('notFoundMsg');
+            const loadingDiv = document.getElementById('loadingState');
 
-            if (ordersData[inputVal]) {
-                const data = ordersData[inputVal];
-                
-                document.getElementById('resNo').innerText = data.id;
-                document.getElementById('resName').innerText = data.name;
-                document.getElementById('resShoes').innerText = data.shoes;
+            // 1. Sembunyikan hasil sebelumnya (jika ada) dan tampilkan animasi loading
+            resultDiv.classList.add('hidden');
+            notFoundDiv.classList.add('hidden');
+            loadingDiv.classList.remove('hidden');
 
-                renderTimeline(data.status);
-
-                resultDiv.classList.remove('hidden');
-                notFoundDiv.classList.add('hidden');
-            } else {
-                resultDiv.classList.add('hidden');
-                notFoundDiv.classList.remove('hidden');
+            // Tarik data terbaru dari online (Spreadsheet) setiap kali melacak agar 100% real-time
+            if (sheetsUrl) {
+                await syncFromGoogleSheets();
             }
+
+            // 2. Gunakan setTimeout untuk simulasi waktu pencarian data (1.5 detik)
+            setTimeout(() => {
+                // 3. Sembunyikan loading setelah selesai
+                loadingDiv.classList.add('hidden');
+
+                // 4. Lanjutkan logika asli untuk menampilkan hasil
+                if (ordersData[inputVal]) {
+                    const data = ordersData[inputVal];
+                    
+                    document.getElementById('resNo').innerText = data.id;
+                    document.getElementById('resName').innerText = data.name;
+                    document.getElementById('resShoes').innerText = data.shoes;
+
+                    // Mengirimkan SELURUH object data agar timeline bisa baca link bukti & id
+                    renderTimeline(data);
+
+                    resultDiv.classList.remove('hidden');
+                } else {
+                    notFoundDiv.classList.remove('hidden');
+                }
+            }, 1500); 
         };
 
         window.editOrder = function(id) {
@@ -358,6 +386,8 @@
                 document.getElementById('adminName').value = data.name;
                 document.getElementById('adminShoes').value = data.shoes;
                 document.getElementById('adminStatus').value = data.status;
+                // Masukkan link bukti jika ada
+                document.getElementById('adminProofLink').value = data.proofLink || '';
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         };
@@ -389,7 +419,8 @@
         };
 
         // Fungsi Bantuan UI
-        function renderTimeline(currentStatus) {
+        function renderTimeline(orderData) {
+            const currentStatus = orderData.status;
             const container = document.getElementById('timelineContainer');
             const animContainer = document.getElementById('animationContainer');
             const headline = document.getElementById('statusHeadline');
@@ -430,6 +461,29 @@
                 // Line connector
                 const lineClass = index !== STEPS.length - 1 ? (isActive && !isCurrent ? 'border-l-2 border-blue-500' : 'border-l-2 border-slate-200') : '';
 
+                // Membangun Tombol Aksi Kustom (WA atau Lihat Bukti)
+                let customActionBtn = '';
+                
+                // Tombol Konfirmasi WA muncul ketika proses sudah mencapai tahap 3 (Siap diambil/diantar)
+                if (index === 3 && isActive) {
+                    const waNumber = "6281234567890"; // GANTI DENGAN NOMOR WA ADMIN
+                    const waMessage = encodeURIComponent(`Halo Admin, pesanan saya dengan Resi ${orderData.id} apakah sudah bisa saya ambil/dikirim?`);
+                    customActionBtn = `
+                        <a href="https://wa.me/${waNumber}?text=${waMessage}" target="_blank" class="mt-2.5 inline-flex items-center gap-1.5 bg-green-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-green-600 transition w-fit">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Konfirmasi Admin
+                        </a>
+                    `;
+                }
+                
+                // Tombol Lihat Bukti muncul ketika proses sudah Selesai (tahap 4) dan link bukti diisi oleh admin
+                if (index === 4 && isActive && orderData.proofLink) {
+                    customActionBtn = `
+                        <a href="${orderData.proofLink}" target="_blank" class="mt-2.5 inline-flex items-center gap-1.5 bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-blue-700 transition w-fit">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> Lihat Bukti
+                        </a>
+                    `;
+                }
+
                 const html = `
                     <div class="relative pl-6 pb-6 ${lineClass} last:pb-0">
                         ${dotHtml}
@@ -437,7 +491,10 @@
                             <i data-lucide="${step.icon}" class="w-4 h-4 ${isCurrent ? 'text-blue-500' : (isActive ? 'text-slate-500' : 'text-slate-300')}"></i>
                             <h3 class="text-sm ${titleColor}">${step.title}</h3>
                         </div>
-                        <p class="text-xs ${descColor} leading-relaxed">${step.desc}</p>
+                        <div class="flex flex-col">
+                            <p class="text-xs ${descColor} leading-relaxed">${step.desc}</p>
+                            ${customActionBtn}
+                        </div>
                     </div>
                 `;
                 container.innerHTML += html;
@@ -457,7 +514,7 @@
             }
 
             orders.forEach(order => {
-                const statusName = STEPS[order.status].title;
+                const statusName = STEPS[order.status]?.title || "Diproses";
                 const statusColor = order.status === 4 ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700';
 
                 const html = `
@@ -505,11 +562,9 @@
             }
         }
 
-
         // =========================================================================
         // 2. INISIASI KONEKSI CLOUD (FIREBASE) DENGAN AUTO-FALLBACK LOKAL
         // =========================================================================
-        
         let firestoreDb = null;
         let auth = null;
         let currentUser = null;
@@ -566,7 +621,7 @@
                         } else {
                             const currentTrackId = document.getElementById('resNo').innerText;
                             if (currentTrackId && currentTrackId !== '-' && ordersData[currentTrackId]) {
-                                renderTimeline(ordersData[currentTrackId].status);
+                                renderTimeline(ordersData[currentTrackId]);
                             }
                         }
                     }, (error) => {
@@ -595,15 +650,15 @@
         }
 
         // =========================================================================
-        // 3. FUNGSI SIMPAN DATA (CLOUD & LOKAL HYBRID)
+        // 3. FUNGSI UPDATE DATA (HANYA UPDATE SESUAI SCRIPT GAS BARU)
         // =========================================================================
-        
         async function syncFromGoogleSheets() {
             if (!sheetsUrl) return;
             try {
                 const response = await fetch(sheetsUrl);
                 const data = await response.json();
                 if (data && data.status === 'success' && data.data) {
+                    ordersData = {}; // Kosongkan data lokal lama agar sinkronisasi benar-benar full online
                     data.data.forEach(item => { ordersData[item.id] = item; });
                     localStorage.setItem('cuciSpatuLocalData', JSON.stringify(ordersData));
                     renderAdminList();
@@ -617,35 +672,44 @@
             e.preventDefault();
             
             const id = document.getElementById('adminId').value.toUpperCase().trim();
+            
+            // Validasi: Cegah admin membuat ID baru (hanya boleh edit)
+            if (!id || !ordersData[id]) {
+                showToast("Silakan pilih pesanan dari daftar di bawah untuk di-update.");
+                return;
+            }
+
             const name = document.getElementById('adminName').value.trim();
             const shoes = document.getElementById('adminShoes').value.trim();
             const status = parseInt(document.getElementById('adminStatus').value);
+            const proofLink = document.getElementById('adminProofLink').value.trim();
             const lastUpdated = new Date().toISOString();
 
-            const orderPayload = { id, name, shoes, status, lastUpdated };
+            // Tambahkan "action": "update" agar ditangkap blok if(data.action === "update") di Apps Script
+            const orderPayload = { action: "update", id, name, shoes, status, proofLink, lastUpdated };
 
-            // Optimistic UI Update (Langsung tampil di lokal)
-            ordersData[id] = orderPayload;
+            // Optimistic UI Update (Update data lokal)
+            ordersData[id] = { ...ordersData[id], status, proofLink, lastUpdated };
             localStorage.setItem('cuciSpatuLocalData', JSON.stringify(ordersData));
             renderAdminList();
             
             const btn = e.target.querySelector('button[type="submit"]');
             const originalText = btn.innerText;
-            btn.innerText = "Menyimpan...";
+            btn.innerText = "Mengupdate...";
             btn.disabled = true;
 
-            // 1. Simpan ke Google Sheets jika URL di-set
+            // 1. Simpan ke Google Sheets (Logika update status)
             if (sheetsUrl) {
                 try {
                     await fetch(sheetsUrl, {
                         method: 'POST',
-                        mode: 'no-cors', // Penting untuk mem-bypass CORS Google Script di Web App
+                        mode: 'no-cors',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(orderPayload)
                     });
-                    showToast("Berhasil disinkron ke Spreadsheet!");
+                    showToast("Status berhasil di-update ke Spreadsheet!");
                 } catch (error) {
-                    showToast("Disimpan lokal (Gagal konek Spreadsheet)");
+                    showToast("Update tersimpan lokal (Gagal konek Spreadsheet)");
                 }
             }
 
@@ -659,7 +723,7 @@
                     if (!sheetsUrl) showToast("Gagal menyimpan ke Cloud.");
                 }
             } else if (!sheetsUrl) {
-                showToast("Pesanan disimpan di Lokal!");
+                showToast("Pesanan di-update di Lokal!");
             }
 
             document.getElementById('adminForm').reset();
@@ -676,40 +740,10 @@
 
         /*
         ====================================================================
-        PETUNJUK GOOGLE APPS SCRIPT (Copy-Paste ini ke script.google.com)
-        ====================================================================
-        1. Buka Google Spreadsheet baru, klik Ekstensi -> Apps Script.
-        2. Paste kode di bawah ini, lalu klik Terapkan (Deploy) -> Deployment Baru.
-        3. Pilih jenis 'Aplikasi Web', set akses ke 'Siapa saja' (Anyone).
-        4. Copy URL yang dihasilkan dan masukkan ke kolom Integrasi di halaman Admin aplikasi ini.
-
-        function doPost(e) {
-          var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-          var data = JSON.parse(e.postData.contents);
-          
-          var values = sheet.getDataRange().getValues();
-          var isUpdated = false;
-          
-          for (var i = 1; i < values.length; i++) {
-            if (values[i][0] == data.id) {
-              sheet.getRange(i + 1, 1, 1, 5).setValues([[data.id, data.name, data.shoes, data.status, data.lastUpdated]]);
-              isUpdated = true;
-              break;
-            }
-          }
-          if (!isUpdated) sheet.appendRow([data.id, data.name, data.shoes, data.status, data.lastUpdated]);
-          return ContentService.createTextOutput(JSON.stringify({"status": "success"})).setMimeType(ContentService.MimeType.JSON);
-        }
-
-        function doGet(e) {
-          var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-          var values = sheet.getDataRange().getValues();
-          var result = [];
-          for (var i = 1; i < values.length; i++) {
-            result.push({ id: values[i][0], name: values[i][1], shoes: values[i][2], status: parseInt(values[i][3]), lastUpdated: values[i][4] });
-          }
-          return ContentService.createTextOutput(JSON.stringify({"status": "success", "data": result})).setMimeType(ContentService.MimeType.JSON);
-        }
+        CATATAN APPS SCRIPT:
+        Aplikasi web ini sekarang hanya mengirimkan request UPDATE.
+        Memerlukan payload {action: "update", id: "...", status: ..., proofLink: ...}
+        Telah disesuaikan agar cocok dengan script Apps Script Kasir yang baru.
         ====================================================================
         */
     </script>
